@@ -5,10 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Movie Nights</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap">
 <link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="motion.css?v=2">
 </head>
 <body>
+
+<div class="loader">
+  <div class="loader-mark">movie nights</div>
+  <div class="loader-bar"><i></i></div>
+</div>
+<div class="grain"></div>
+<div class="scroll-progress"></div>
+<div class="cursor-ring"></div>
+<div class="cursor-dot"></div>
 
 <nav class="nav">
   <div class="brand">movie nights</div>
@@ -29,6 +40,7 @@
 
 <div id="modal"></div>
 
+<script src="motion.js?v=2"></script>
 <script src="config.js?v=3"></script>
 <script src="app.js?v=3"></script>
 </body>
