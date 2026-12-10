@@ -89,12 +89,12 @@
       var isLast = i === words.length - 1;
       var bare = w.replace(/[^A-Za-z']/g, "").toLowerCase();
       var forceCap = openNext || isLast;
-      openNext = /[:;\u2013\u2014?!.]$/.test(w);
+      openNext = /[:;–—?!.]$/.test(w);
       if (/[A-Z]/.test(w)) return w;            // already styled, leave alone
       if (!forceCap && SMALL_WORDS[bare]) return w.toLowerCase();
       // Capitalize the first letter, and the letter after a hyphen or slash
       // so "spider-man" and "face/off" come out right.
-      return w.replace(/(^|[-\u2013/])([a-z])/g, function(m, sep, ch){
+      return w.replace(/(^|[-–/])([a-z])/g, function(m, sep, ch){
         return sep + ch.toUpperCase();
       });
     }).join(" ");
@@ -1079,12 +1079,16 @@
     var rows = pairs.slice(0, limit || 6);
     if (!rows.length) return "";
     var top = rows[0][1];
-    return '<div class="bars">' + rows.map(function(r){
+    return '<div class="bars">' + rows.map(function(r, i){
       var pct = top ? Math.max(6, Math.round((r[1] / top) * 100)) : 0;
+      var rankClass = i === 0 ? " bar-fill-1" : (i === 1 ? " bar-fill-2" : "");
       return '<div class="bar-row">' +
-        '<span class="bar-label">' + esc(r[0]) + '</span>' +
-        '<span class="bar-track"><span class="bar-fill" style="width:' + pct + '%"></span></span>' +
-        '<span class="bar-count tnum">' + r[1] + '</span>' +
+        '<div class="bar-row-head">' +
+          '<span class="bar-rank tnum">' + String(i + 1).padStart(2, "0") + '</span>' +
+          '<span class="bar-label">' + esc(r[0]) + '</span>' +
+          '<span class="bar-count tnum">' + r[1] + '</span>' +
+        '</div>' +
+        '<span class="bar-track"><span class="bar-fill' + rankClass + '" style="width:' + pct + '%"></span></span>' +
       '</div>';
     }).join("") + '</div>';
   }
@@ -1113,7 +1117,7 @@
     return '<div class="modal-card stats-card">' +
       '<div class="modal-head">' +
         '<div>' +
-          '<h2>' + esc(group.label) + '</h2>' +
+          '<h2 class="title-display">' + esc(group.label) + '</h2>' +
           '<p class="add-sub">' + st.count + ' screening' + (st.count===1?"":"s") + ' this month.</p>' +
         '</div>' +
         '<button class="add-card-close" data-action="close-edit" title="Close">&times;</button>' +
